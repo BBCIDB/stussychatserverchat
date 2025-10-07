@@ -6,8 +6,8 @@ const app = express();
 const server = http.createServer(app);
 const wss = new WebSocketServer({ server });
 
-let users = {}; // Stores connected users
-let chats = {}; // Stores all chat messages between users
+let users = {};
+let chats = {};
 
 function chatKey(user1, user2) {
   return [user1, user2].sort().join("-");
@@ -20,42 +20,31 @@ wss.on("connection", (ws) => {
     try {
       const data = JSON.parse(message);
 
-      // Join chat
       if (data.type === "join") {
         username = data.username;
         users[username] = ws;
         ws.send(JSON.stringify({ type: "joined", username }));
       }
 
-      // Send message
       if (data.type === "message") {
         const key = chatKey(username, data.to);
         if (!chats[key]) chats[key] = [];
         const msg = { sender: username, text: data.text };
         chats[key].push(msg);
 
-        // Send message to both users
         [users[data.to], users[username]].forEach((client) => {
           if (client && client.readyState === 1) {
-            client.send(
-              JSON.stringify({
-                type: "message",
-                from: username,
-                text: data.text,
-                chatKey: key,
-              })
-            );
+            client.send(JSON.stringify({ type: "message", from: username, text: data.text }));
           }
         });
       }
 
-      // Get chat history
       if (data.type === "getChat") {
         const key = chatKey(username, data.with);
         ws.send(JSON.stringify({ type: "chatHistory", chat: chats[key] || [] }));
       }
     } catch (err) {
-      console.error("Error:", err);
+      console.error(err);
     }
   });
 
@@ -68,3 +57,4 @@ app.get("/", (req, res) => res.send("✅ StussyChat Server is running!"));
 
 const PORT = process.env.PORT || 3000;
 server.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+
