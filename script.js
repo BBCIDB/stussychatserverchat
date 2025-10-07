@@ -1,4 +1,5 @@
-const socket = new WebSocket("wss://stussychatserver.up.railway.app"); // use your Railway URL
+// Replace this with your Railway URL
+const socket = new WebSocket("wss://stussychatserverchat-production.up.railway.app");
 
 let username = "";
 let chattingWith = "";
