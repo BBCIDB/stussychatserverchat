@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stussy Chat</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Welcome Screen -->
+  <div id="welcome-screen" class="screen active">
+    <h1>Welcome to <span>Stussy Chat</span></h1>
+    <input id="usernameInput" placeholder="Enter your username" />
+    <button id="joinBtn">Join</button>
+  </div>
+
+  <!-- Select Chat Screen -->
+  <div id="select-screen" class="screen hidden">
+    <h2>Who would you like to chat with?</h2>
+    <input id="chatWithInput" placeholder="Enter friend's username" />
+    <button id="startChatBtn">Start Chat</button>
+  </div>
+
+  <!-- Chat Screen -->
+  <div id="chat-screen" class="screen hidden">
+    <h2 id="chatTitle"></h2>
+    <div id="messages"></div>
+    <div class="chat-input">
+      <input id="messageInput" placeholder="Type a message..." />
+      <button id="sendBtn">Send</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
